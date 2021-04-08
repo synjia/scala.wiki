@@ -5,3 +5,35 @@ Unit
 while
 ---
 * while无返回值一般要用 var 变量去接受变量改变的结果
+
+for
+---
+* for循环有返回值，可多重嵌套,可加if过滤
+```
+for 子句 yield 代码体
+val filesHere=(new java.io.File(".")).ListFiles
+def fileLines(file:java.io.File)=scala.io.Source.fromFile(file).getLines().toList
+val forLineLengths=
+for {
+file <- filesHere
+if file.getName.endsWith(".scala")
+line <- fileLines(file)
+trimmed = line.trim
+if trimmed.matchs(".*for.*")
+} yield trimmed.length
+```
+
+try catch finally
+---
+```
+import java.io.FileReader
+import java.io.IOException
+val file =new FileReader("input.txt")
+try {
+
+} catch {
+case ex :IOException
+} finally {
+file.close()
+}
+```
