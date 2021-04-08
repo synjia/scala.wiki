@@ -1,0 +1,1 @@
+* 访问java里Thread类静态方法yield 。不能直接`Thread.yield()` 需要```Thread.`yield`()```
