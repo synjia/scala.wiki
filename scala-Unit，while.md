@@ -37,8 +37,9 @@ case ex :IOException
 file.close()
 }
 ```
-match
+match 
 ---
+* match每次只会进一个，java switch是不符合依次往下执行可选项；且match有返回值
 ```
 val firstArg = if (!args.isEmpty) args(0) else ""
 val friend=firstArg match {
