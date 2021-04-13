@@ -50,4 +50,4 @@ class Cat extends Animal with Furry with FourLegged
 //线性化顺序
 Cat -> FourLegged -> HasLegs -> Furry -> Animal -> AnyRef -> Any
 ```
-![线性顺序图]()
+![线性顺序图](https://github.com/synjia/scala/blob/master/%E7%89%B9%E8%B4%A8/%E7%89%B9%E8%B4%A8%E7%BA%BF%E6%80%A7%E5%8C%96.png)
