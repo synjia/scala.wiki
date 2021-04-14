@@ -131,7 +131,9 @@ List(1,2,3,-4,5) span (_ >0) //得(List(1,2,3),List(-4,5))
 ```
 //xs forall p 若列表所有元素满足p返回true xs exists p 若列表有一个满足p返回true
 ```
-* 折叠列表 /:,:\
+* 折叠列表 `/:,:\`  
+![右折叠](https://github.com/synjia/scala/blob/master/%E5%88%97%E8%A1%A8/%E5%8F%B3%E6%8A%98%E5%8F%A0%E5%88%97%E8%A1%A8.png)  
+![左折叠](https://github.com/synjia/scala/blob/master/%E5%88%97%E8%A1%A8/%E5%B7%A6%E6%8A%98%E5%8F%A0%E5%88%97%E8%A1%A8.png)
 ```
 sum(List(a,b,c)) 等于 0+a+b+c; product(List(a,b,c)) 等于 1*a*b*c
 def sum(xs:List[Int]):Int = (0 /:xs) (_ + _)
