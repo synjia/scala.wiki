@@ -29,3 +29,15 @@ def insert(x:Int,xs:List[Int]): List[Int] =xs match {
   case y::ys => if (x<=y) x:: xs else y :: insert(x,ys)
 }
 ```
+List类初阶方法
+---
+* 合并两个列表 xs:::ys 这也是右结合的，xs:::ys:::zs 会被解读成 xs:::(ys:::zs)
+```
+def append[T] (xs:List[T],ys:List[T]):List[T]=
+  xs match {
+    case list() => ys
+    case x::xs1 => x:: append(xs1,ys)
+  }
+```
+* 获取列表长度：length.消耗与元素数量成正比的时间所以 xs.length == 0不如 xs.isEmpty
+* 
