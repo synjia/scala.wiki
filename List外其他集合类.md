@@ -15,3 +15,8 @@ List
 字符串 StrinOps
 ---
 * Predef有从String到StringOps的隐式转换，可将任何字符串当序列处理
+集和映射
+===
+* 默认Set,Map是不可变类型的
+集Set
+---
