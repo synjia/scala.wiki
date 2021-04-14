@@ -106,4 +106,78 @@ intSort(List(5,7,1,3))//使用
 List类的高阶方法
 ---
 * 列表作映射 map,flatMap,foreach
+```
+List.range(1,5) flatMap (i => List.range(1,i) map (j => (i,j)))
+//得List[(Int,Int)]=List((2,1),(3,1),(3,2),(4,1),(4,2),(4,3))
+//等同于 for (i <- List.range(1,5); j <- List.range(1,i)) yield (i,j)
+//List.range是用于创建某个区间内所有整数列表的工具方法 List.range(1,5)得List(1,2,3,4)
 
+//foreach 操作结果类型是Unit 用于修改List里的值或外部值，map用于返回新列表
+var sum=0
+List(1,2,3) foreach (sum += _)//得sum=15
+```
+* 过滤列表 filter,partition,find,takeWhile,dropWhile,span
+```
+xs filter p //两个操作单元 xs:List[T],p:T => Boolean
+//xs partition p 等于 (xs filter p ,xs filter (!p(_)))
+List(1,2,3,4,5) partition (_ % 2 == 0)//得 (List(2,4),List(1,3,5))
+//xs find p 如果xs中存在满足p返回Some(x),都为false 返回None
+//xs takeWhile p返回列表xs中连续满足p的最长前缀 xs dropWhile p 去除列表xs中连续满足p的最长前缀
+List(1,2,3,-4,5) takeWhile (_ >0) //得List(1,2,3)
+//xs span p 等于 (xs takeWhile p,xs dropWhile p) 和splitAt一样，span不会重复遍历xs
+List(1,2,3,-4,5) span (_ >0) //得(List(1,2,3),List(-4,5))
+```
+* forall,exists
+```
+//xs forall p 若列表所有元素满足p返回true xs exists p 若列表有一个满足p返回true
+```
+* 折叠列表 /:,:\
+```
+sum(List(a,b,c)) 等于 0+a+b+c; product(List(a,b,c)) 等于 1*a*b*c
+def sum(xs:List[Int]):Int = (0 /:xs) (_ + _)
+def product(xs:List[Int]):Int = (1 /: xs) (_ * _)
+//左折叠(fold left)操作"(z /: xs)(op)"涉及三个对象：起始值z，表xs和二元操作op。折叠结果是以z为开始，对列表
+//的元素依次连续应用op 如：(z /:List(a,b,c)) (op) 等于 op(op(op(z,a),b),c)
+("" /: List("the","quick","brown","fox")) (_ + " " + _)//得" the quick brown fox"会在前面多出一个空格
+val words =List("the","quick","brown","fox")
+(words.head /: words.tail) (_ + " " + _)//得"the quick brown fox" 无前空格字符串
+
+//右折叠 (List(a,b,c) :\ z) (op) 等于 op(a,op(b,op(c,z)))
+def flattenLeft[T](xss:List[List[T]]) = (List[T]() /: xss) (_ ::: _)
+def flattenRightt[T](xss:List[List[T]]) = (xss :\ List[T]()) (_ ::: _)
+
+//reverse时间是待反转列表长度的平方级 基于::操作符把两个操作元反转一下 被称作"sonc" cons反过来念
+def reverseLeft[T](xs:List[T]) = (List[T]() /: xs) {(ys ,y) => y :: ys}//必须List[T]() List()报错
+```
+* 列表排序 sortWith
+```
+val words =List("the","quick","brown","fox")
+words sortWith (_.length > _.length)
+```
+List对象的方法
+---
+* 元素创建列表 List.apply `List(1,2,3) 等同于 List.apply(1,2,3)`
+* 创建数值区间 List.range 
+```
+List.range(from,until) //得从from开始递增到until-1的列表
+List.range(from,until,step)//得从from开始到until-1 步长为step的列表
+```
+* 创建相同元素的列表 List.fill
+```
+List.fill(3)("Hi")//得List("Hi","Hi","Hi")
+List.fill(2,3)('b')//得List(List(b,b,b),List(b,b,b)) fill传入多个参数返回多维列表
+```
+* 表格化一个函数 List.tabulate
+```
+List.tabulate(3)(n => n*n)// 得List(0,1,4)
+List.tabulate(3,3)(_ * _)//得List(List(0,0,0),List(0,1,2),List(0,2,4))
+```
+* 拼接多个列表 List.concat
+```
+List.concat(List(),List('b'),List('c'))//得List(b,c)
+```
+* 同时处理多个列表
+```
+(List(10,20),List(3,4,5)).zipped.map(_ * _)//得List(30,80)
+(List("abc","de"),List(3,2)).zipped.forall(_.length == _)//true
+```  
