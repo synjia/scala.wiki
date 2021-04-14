@@ -5,4 +5,27 @@ List
 * 构建列表：所有列表都构建自：Nil和::(读作 cons)；Nil表示空列表，中缀操作符::表示在列表前追加元素。::是右结合的，A::(B::C)等同于A::B::C
 列表基础操作
 ---
-
+* head 返回列表的第一个元素
+* tail 返回列表中除第一个元素的其他所有元素
+* isEmpty 返回列表是否为空列表
+```
+//空列表插入排序
+def isort(xs:List[Int]):List[Int] =
+  if (xs.isEmpty) Nil
+  else insert(xs.head,isort(xs.tail))
+def insert(x:Int,xs:List[Int]):List[Int]=
+  if (xs.isEmpty || x<=xs.head) x::xs
+  else xs.head :: insert(x,xs.tail)
+```
+***
+```
+//列表模式匹配
+def isort(xs:List[Int]):List[Int] =xs match {
+  case List() => List()
+  case x::xs1 => insert(x,isort(xs1))
+}
+def insert(x:Int,xs:List[Int]): List[Int] =xs match {
+  case List() => List(x)
+  case y::ys => if (x<=y) x:: xs else y :: insert(x,ys)
+}
+```
