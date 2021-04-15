@@ -80,3 +80,44 @@ import scala.collection.immutable.{TreeSet,TreeMap}
 val sc =TreeSet('f','u','n')//TreeSet(f,n,u)
 val tm=TreeMap(3->'x',1->'x',4->'x')//Map(1->x,3->x,4->x)
 ```
+* 可变和不可变集合的选择;不可变集合条目更少时节省空间
+```
+//不可变集不支持+=操作符
+val people=Set("Nancy","Jane")//不可变集
+people += "Bob"//报错
+
+var people=Set("Nancy","Jane")//不可变集
+people += "Bob"//不可变集变变量名称 等同于 可变集不变变量名称
+var roughlyPi = 3.0
+roughtlyPi += 0.1
+```
+初始化集合
+---
+```
+//工厂方法
+Array(1,2,3)
+//特定的集合
+val stuff=mutable.Set[Any](42)
+//List构造集合
+val colors=List("blue","yellow","red","green")
+import scala.collection.immutable.TreeSet
+val treeSet=TreeSet[String]() ++ colors
+//转数组或列表
+treeSet.toList  
+treeSet.toArray
+//可变和不可变集与映射间转换
+import scala.collection.mutable
+val mutaSet=mutable.Set.empty ++= treeSet //将不可变集treeSet转换为可变集
+val immutaSet = Set.empty ++ mutaSet //将可变集 转换为不可变集
+val immu = Map.empty ++ mutable.Map("i"-> 1,"ii"->2)
+```
+元组
+---
+```
+//元组最长22，可存放不同类型的值
+val longest=("aa",1)
+longest._1//取值从1开始
+longest._2
+val (word,idx)=longest//元组赋值
+```
+
