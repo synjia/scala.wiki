@@ -26,3 +26,16 @@ case class Book(title:String,authors:String*)
 val books:List[Book]=List(Book("The Java Language Specification","Gosling, James"))
 for (b<-books; a <- b.authors if a startsWith "Gosling") yield b.title
 ```
+for推导式翻译
+---
+* for可用map,flatMap,withFilter来翻译
+```
+for (x <- expr1) yield expr2
+expr1.map(x => expr2)
+
+for (x<-expr1 if expr2) yield expr3
+expr1 withFilter(x=> expr2) map (x=>expr3)
+
+for (x<-expr1;y<-expr2;seq) yield expr3
+expr1.flatMap(x=> for (y<-expr2;seq) yield expr3)
+```
