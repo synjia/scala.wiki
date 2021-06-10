@@ -37,5 +37,11 @@ val valid=fut collect {case res if res>0 =>res + 46}
 
 //处理失败：failed,fallbackTo,recover,recoverWith
 val failure=Future {42/0}
-failure.value//Some(Failure(java.lang.ArithmeticException:/ by zero))
+failure.value//Option[scala.util.Try[Int]]=Some(Failure(java.lang.ArithmeticException:/ by zero))
+val exceptedFailure=failure.failed
+exceptedFailure.value//Option[scala.util.Try[Throwable]]=Some(Success(java.lang.ArithmeticException:/ by zero))
+
+val success=Future {42/1}
+val fallback=failure.fallbackTo(success)
+fallback.value//Some(Success(42))//fallbackTo从失败的future回退到另外一个future
 ```
