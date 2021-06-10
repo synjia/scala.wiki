@@ -29,7 +29,13 @@ fut.value//None
 pro.success(42) 
 fut.value//Some(Success(42))
 
+//filter校验,withFilter与for循环带if相同结果
 val fut=Future {42}
 val valid=fut.filter(res=>res>0)//若符合则正常返回，不符合则NoSuchElementException
+//collect同时校验加转换
+val valid=fut collect {case res if res>0 =>res + 46}
 
+//处理失败：failed,fallbackTo,recover,recoverWith
+val failure=Future {42/0}
+failure.value//Some(Failure(java.lang.ArithmeticException:/ by zero))
 ```
