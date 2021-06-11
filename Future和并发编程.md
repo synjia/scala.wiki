@@ -66,5 +66,37 @@ val traversed=Future.traverse(List(1,2,3)) {i=>Future(i)}
 
 //执行副作用：foreach,onComplete,andThen
 success.foreach(res=>println(res))
+success onComplete {
+case Success(res)=>println(res)
+case Failure(ex)=>println(ex)
+}//onComplete不保证顺序
+val newFuture=success andThen {//andThen保证顺序
+case Success(res)=>println(res)
+case Failure(ex)=>println(ex)
+}
 
+//flatten,zipWith,transformWith
+val flattened=Future{Future {42}}.flatten//将Future[Future[Int]]压成Future[Int]
+val fut=Future {21+21}.zipWith(Future {"ans"+"wer"}) {
+case (num,str)=>s"$num is the $str"
+}//zipWith等于zip map
+val flipped=success.transformWith {
+case Success(res)=>Future {throw new Exception(res.toString)}
+case Failure(ex)=>Future{21+21}
+}//transform返回Try,transformWith返回future
+```
+Future测试
+---
+```
+import org.scalatest.AsyncFunSpec
+import scala.concurrent.Future
+class AddSpec extends AsyncFunSpec {
+  def addSoon(addends:Int*):Future[Int]=Future {addends.sum}
+  describe("addSoon") {
+    it("will eventually compute a sum of passed Ints"){
+      val futureSum:Future[Int]=addSoon(1,2)
+      futureSum map {sum=> asser(sum==3)}
+    }
+  }
+}
 ```
