@@ -40,8 +40,22 @@ val failure=Future {42/0}
 failure.value//Option[scala.util.Try[Int]]=Some(Failure(java.lang.ArithmeticException:/ by zero))
 val exceptedFailure=failure.failed
 exceptedFailure.value//Option[scala.util.Try[Throwable]]=Some(Success(java.lang.ArithmeticException:/ by zero))
-
 val success=Future {42/1}
 val fallback=failure.fallbackTo(success)
-fallback.value//Some(Success(42))//fallbackTo从失败的future回退到另外一个future
+fallback.value//Some(Success(42))//fallbackTo从失败的future回退到另外一个成功的future，若fallbackTo后future失败则返回failure的失败
+val failedFallback=failure.fallbackTo(Future {val res=42;require(res<0);res})
+failedFallback.value//Some(Failure(java.lang.ArithmeticException: / by zero))
+val recovered=failedFallback recover {case ex:ArithmeticException=>-1}
+recovered.value//Some(Success(-1)) recover失败的修复失败返回失败，成功的修复失败返回成功
+val alsoRecovered=failedFallback recoverWith {case ex:ArithmeticException=> Future{42+46}}//recoverWith恢复成一个future
+
+//同时映射两种可能 transform
+val first=success.transform(
+res=>res*-1,
+ex=>new Exception("see cause",ex)
+)
+
+//组合Future:zip,Future.fold,Future.reduce,Future.sequence,Future.traverse
+val zippedSuccess=success zip recovered
+zippedSuccess.value//Some(Success(42,-1))
 ```
