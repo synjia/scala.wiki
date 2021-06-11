@@ -58,4 +58,13 @@ ex=>new Exception("see cause",ex)
 //组合Future:zip,Future.fold,Future.reduce,Future.sequence,Future.traverse
 val zippedSuccess=success zip recovered
 zippedSuccess.value//Some(Success(42,-1))
+val futureNums=List(Future{21+21},Future{23,23})
+val folded=Future.fold(futureNums)(0) {(acc,num)=>acc+num}//Some(Success(88))
+val reduced=Future.reduce(futureNums) {(acc,num)=>acc+num}//Some(Success(88))
+val futureList=Future.sequence(futureNums)//Some(Success(List(42,46)))
+val traversed=Future.traverse(List(1,2,3)) {i=>Future(i)}
+
+//执行副作用：foreach,onComplete,andThen
+success.foreach(res=>println(res))
+
 ```
